@@ -1,14 +1,27 @@
 from django.contrib.auth import authenticate, login, logout
 from django.db import IntegrityError
-from django.http import HttpResponse, HttpResponseRedirect
+from django.http import HttpResponse, HttpResponseRedirect, JsonResponse
 from django.shortcuts import render
 from django.urls import reverse
 
-from .models import User
+from .models import User, Post
 
 
 def index(request):
     return render(request, "network/index.html")
+
+#def all_posts(request):
+    # GET posts/
+    #posts = Post.objects.order_by("-timestamp").all() # Newest first
+    #return JsonResponse([post.serialize() for post in posts], safe=False)
+
+
+#def create_post(request):
+    # POST posts/create/
+
+#def following_users(request):
+    # GET posts/following
+
 
 
 def login_view(request):
